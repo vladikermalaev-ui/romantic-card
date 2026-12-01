@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маленький сюрприз 💗</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; font-family: Georgia, "Times New Roman", serif;
+    color: #713e59; overflow-x: hidden;
+    background: radial-gradient(circle at 15% 20%, #fff8fc 0 8%, transparent 28%),
+                linear-gradient(135deg, #ffe8f1, #f8d9eb 55%, #fceef5);
+  }
+  .float { position: fixed; opacity: .45; pointer-events: none; animation: drift 9s ease-in-out infinite; }
+  .f1 { top: 8%; left: 8%; font-size: 30px; }
+  .f2 { top: 17%; right: 10%; font-size: 22px; animation-delay: -3s; }
+  .f3 { bottom: 12%; left: 13%; font-size: 25px; animation-delay: -5s; }
+  .f4 { bottom: 9%; right: 12%; font-size: 34px; animation-delay: -2s; }
+  @keyframes drift { 50% { transform: translateY(-18px) rotate(10deg); } }
+  .panel {
+    width: min(100%, 520px); padding: 34px 26px; text-align: center;
+    background: rgba(255,255,255,.78); border: 1px solid #fff;
+    border-radius: 28px; box-shadow: 0 18px 55px rgba(173, 91, 132, .16);
+    backdrop-filter: blur(8px);
+  }
+  .tiny { letter-spacing: 3px; text-transform: uppercase; font: 11px Arial, sans-serif; color: #c17b9d; }
+  h1 { font-size: clamp(27px, 6vw, 36px); margin: 14px 0 10px; font-weight: normal; }
+  p { line-height: 1.65; }
+  .question { font-size: 19px; margin: 24px 0 16px; }
+  input {
+    width: 100%; padding: 15px 16px; border: 1px solid #edc3d6;
+    border-radius: 14px; outline: none; background: #fffafd;
+    color: #713e59; font-size: 16px; text-align: center;
+  }
+  input:focus { border-color: #d78eaf; box-shadow: 0 0 0 3px #f9e2ed; }
+  button {
+    margin-top: 16px; border: 0; border-radius: 999px; padding: 13px 28px;
+    background: linear-gradient(135deg, #e8a9c5, #d982aa); color: white;
+    font-size: 16px; cursor: pointer; box-shadow: 0 7px 18px #e8bfd1;
+  }
+  button:hover { filter: brightness(1.04); transform: translateY(-1px); }
+  #feedback { min-height: 26px; color: #b75f88; font: 14px Arial, sans-serif; }
+  #card { display: none; margin-top: 24px; padding: 26px 21px; border-radius: 22px;
+          background: linear-gradient(145deg, #fff8fc, #ffe6f0); border: 1px solid #f4cddd;
+          animation: appear .8s ease both; }
+  @keyframes appear { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+  #card h2 { font-weight: normal; font-size: 27px; margin: 5px 0 14px; }
+  #card p { font-size: 17px; }
+  .heart { color: #df8eaf; font-size: 25px; letter-spacing: 7px; }
+  .sign { color: #bd7797; font-style: italic; margin-top: 18px; }
+</style>
+</head>
+<body>
+  <div class="float f1">♡</div><div class="float f2">✿</div>
+  <div class="float f3">♡</div><div class="float f4">✧</div>
+  <main class="panel">
+    <div class="tiny">маленький сюрприз для тебя</div>
+    <h1>Проверим, как хорошо ты меня знаешь? 💗</h1>
+    <p>Ответь на один вопрос — и тебя будет ждать кое-что милое.</p>
+    <div class="question">Какое моё любимое аниме?</div>
+    <form id="quiz">
+      <input id="answer" type="text" placeholder="Напиши свой ответ..." autocomplete="off" required>
+      <button type="submit">Ответить ✨</button>
+    </form>
+    <div id="feedback" aria-live="polite"></div>
+    <section id="card">
+      <div class="heart">♡ ♡ ♡</div>
+      <h2>Для тебя 🌷</h2>
+      <p>Ты правда очень хорошая, добрая и милая. С тобой приятно общаться, ты умеешь поддержать и помочь, когда это нужно. В тебе есть что-то особенное — рядом с тобой даже обычный день становится чуточку лучше.</p>
+      <p>Оставайся такой же искренней, заботливой и замечательной. Надеюсь, у тебя будет много поводов улыбаться, ведь ты этого заслуживаешь. 💞</p>
+      <div class="sign">Это маленькое напоминание о том, какая ты чудесная ♡</div>
+      <div class="heart" style="margin-top:16px">✿</div>
+    </section>
+  </main>
+<script>
+  const form = document.getElementById('quiz');
+  const input = document.getElementById('answer');
+  const feedback = document.getElementById('feedback');
+  const card = document.getElementById('card');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const value = input.value.toLocaleLowerCase('ru').replace(/ё/g, 'е').replace(/[^a-zа-я0-9]/g, '');
+    const accepted = ['атакатитанов', 'attackontitan', 'shingekinokyojin'];
+    if (accepted.includes(value)) {
+      feedback.textContent = 'Правильно! Для тебя есть кое-что 💗';
+      card.style.display = 'block';
+      form.style.display = 'none';
+    } else {
+      feedback.textContent = 'Почти! Попробуй ещё раз 💕';
+      card.style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>
